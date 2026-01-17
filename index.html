@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nvgureh ramen | Authentic Taste</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream-bg: #fdfaf1;
+            --soft-brown: #eec78d;
+            --deep-brown: #5d4037;
+            --accent-orange: #e67e22; 
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--cream-bg);
+            color: var(--deep-brown);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: rgba(253, 250, 241, 0.95);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--soft-brown);
+        }
+
+        nav .logo {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.5rem;
+            color: var(--deep-brown);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--deep-brown);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--accent-orange); }
+
+        /* --- HERO SECTION --- */
+        #beranda {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 60px;
+        }
+
+        #beranda h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 5rem;
+            margin: 0;
+            text-transform: lowercase;
+        }
+
+        #beranda p {
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* --- ABOUT SECTION (Revised for 2 Columns & 6 Photos) --- */
+        #tentang {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            text-align: left;
+        }
+
+        .about-text h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .divider-left {
+            width: 50px;
+            height: 3px;
+            background: var(--accent-orange);
+            margin: 15px 0;
+        }
+
+        /* Galeri 6 Foto (3 Kolom x 2 Baris) */
+        .ambience-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .ambience-item {
+            height: 150px;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #eee;
+        }
+
+        .ambience-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .ambience-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- MENU SECTION --- */
+        #menu { padding: 80px 20px; background: #fffcf5; }
+        .container { max-width: 1200px; margin: 0 auto; display: flex; gap: 30px; }
+        .menu-grid { flex: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .card { background: var(--white); border-radius: 4px; overflow: hidden; border: 1px solid #eee; text-align: center; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 150px; object-fit: cover; }
+        .card-info { padding: 10px; }
+        .btn-add { background: var(--deep-brown); color: white; border: none; padding: 8px 15px; cursor: pointer; font-size: 0.7rem; text-transform: uppercase; width: 100%; transition: 0.3s; }
+        .btn-add:hover { background: var(--accent-orange); }
+
+        /* --- REVIEWS --- */
+        .reviews-section { padding: 80px 20px; background: var(--white); text-align: center; }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 40px auto; }
+        .review-card { background: var(--cream-bg); padding: 25px; border-radius: 8px; text-align: left; border-top: 4px solid var(--accent-orange); }
+        .stars { color: #f1c40f; margin-bottom: 10px; }
+        .review-text { font-style: italic; color: var(--deep-brown); margin-bottom: 15px; font-size: 0.9rem; }
+        .reviewer-name { font-weight: 600; font-size: 0.8rem; color: #7f8c8d; }
+
+        /* --- CART --- */
+        .cart-sidebar { flex: 1; background: var(--white); padding: 20px; border: 1px solid var(--soft-brown); height: fit-content; position: sticky; top: 100px; }
+        .btn-checkout { width: 100%; background: #27ae60; color: white; border: none; padding: 12px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        .btn-remove { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 0.8rem; padding: 0 5px; }
+
+        /* --- LOCATION --- */
+        #lokasi { padding: 80px 20px; background-color: var(--cream-bg); text-align: center; }
+        .location-container { max-width: 800px; margin: 0 auto; background: var(--white); padding: 30px; border-radius: 8px; border: 1px solid var(--soft-brown); }
+        .btn-maps { display: inline-block; margin-top: 20px; padding: 12px 25px; background-color: var(--accent-orange); color: white; text-decoration: none; border-radius: 4px; font-weight: 600; }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; text-align: center; }
+            .about-text { text-align: center; }
+            .divider-left { margin: 15px auto; }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">nvgureh ramen</div>
+        <ul>
+            <li><a href="#beranda">Home</a></li>
+            <li><a href="#tentang">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#ulasan">Reviews</a></li>
+            <li><a href="#lokasi">Location</a></li>
+        </ul>
+    </nav>
+
+    <section id="beranda">
+        <h1>nvgureh ramen</h1>
+        <p>GURIH • HANGAT • AUTHENTIC</p>
+    </section>
+
+    <section id="tentang">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Seni Dalam Semangkuk Ramen</h2>
+                <div class="divider-left"></div>
+                <p>
+                    Terinspirasi dari kedai ramen tradisional di sudut kota Fukuoka, <strong>nvgureh ramen</strong> hadir untuk membawa kehangatan otentik Jepang ke meja Anda. 
+                </p>
+                <p>
+                    Kami percaya bahwa ramen bukan sekadar makanan, melainkan harmoni antara kaldu yang dimasak perlahan selama 12 jam, mi buatan tangan yang kenyal, dan bumbu rahasia yang kami sebut sebagai <em>"si gurih"</em>.
+                </p>
+                <p style="font-style: italic;">
+                    "Setiap tetes kaldu adalah dedikasi, setiap suapan adalah cerita."
+                </p>
+            </div>
+
+            <div class="ambience-gallery">
+                <div class="ambience-item"><img src="t1.jpg" alt="Suasana 1" onerror="this.src='https://via.placeholder.com/300?text=t1.jpg'"></div>
+                <div class="ambience-item"><img src="t2.jpg" alt="Suasana 2" onerror="this.src='https://via.placeholder.com/300?text=t2.jpg'"></div>
+                <div class="ambience-item"><img src="t3.jpg" alt="Suasana 3" onerror="this.src='https://via.placeholder.com/300?text=t3.jpg'"></div>
+                <div class="ambience-item"><img src="t4.jpg" alt="Suasana 4" onerror="this.src='https://via.placeholder.com/300?text=t4.jpg'"></div>
+                <div class="ambience-item"><img src="t5.jpg" alt="Suasana 5" onerror="this.src='https://via.placeholder.com/300?text=t5.jpg'"></div>
+                <div class="ambience-item"><img src="t6.jpg" alt="Suasana 6" onerror="this.src='https://via.placeholder.com/300?text=t6.jpg'"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 style="text-align:center; font-family:'Noto Serif JP'; font-size:2.5rem; margin-bottom: 40px;">Menu Pilihan</h2>
+        <div class="container">
+            <div class="menu-grid" id="product-list"></div>
+            
+            <aside class="cart-sidebar">
+                <h3 style="text-align: center; margin-top: 0;">Keranjang</h3>
+                <div id="cart-items"><p style="text-align: center; font-size: 0.8rem; color: #999;">Kosong</p></div>
+                <hr>
+                <div style="text-align: center; font-weight: bold; margin-top: 15px;">Total: <span id="total-price" style="color: var(--accent-orange);">Rp 0</span></div>
+                <button class="btn-checkout" onclick="checkoutWA()">Pesan via WhatsApp</button>
+            </aside>
+        </div>
+    </section>
+
+    <section id="ulasan" class="reviews-section">
+        <h2 style="font-family:'Noto Serif JP'; font-size:2.5rem;">Kata Mereka</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Tori Paitan-nya juara banget! Kaldunya kental dan gurihnya pas. Worth it banget buat harga segini."</p>
+                <p class="reviewer-name">— Adi Saputra</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Tempatnya nyaman dan ramennya beneran otentik. Pelayanan cepat, Gyoza-nya juga garing dan juicy."</p>
+                <p class="reviewer-name">— Siti Humaira</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Mie-nya punya tekstur yang pas, kenyal tapi lembut. Kuah Spicy Miso-nya pedasnya sopan di tenggorokan."</p>
+                <p class="reviewer-name">— Budi Santoso</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Sering banget ke sini buat makan siang. Suasananya tenang, cocok buat yang mau menikmati makanan dengan damai."</p>
+                <p class="reviewer-name">— Linda Wijaya</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Gak nyangka di Cilegon ada ramen seenak ini. Menu minumannya juga segar-segar, terutama Matcha Latte-nya."</p>
+                <p class="reviewer-name">— Rizky Ramadhan</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Otentik! Rasa kaldunya beneran dalam banget. Gak pelit topping dan harganya sangat bersahabat."</p>
+                <p class="reviewer-name">— Maya Indah</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Jujur, ini salah satu ramen terenak di Cilegon. Kaldunya berasa banget dimasak lama, bukan bumbu instan. Mie-nya juga kenyal tipikal ramen premium. Wajib coba yang Tori Paitan!"</p>
+                <p class="reviewer-name">— Susi Masamba</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Gak nyangka harganya sangat terjangkau dengan kualitas rasa bintang 5. Topping-nya gak pelit dan porsinya bikin kenyang. Next time pasti balik lagi buat coba sushi-nya."</p>
+                <p class="reviewer-name">— Novialvi</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="lokasi">
+        <div class="location-container">
+            <h2 style="font-family:'Noto Serif JP'; margin-top:0;">Kunjungi Kedai Kami</h2>
+            
+            <div style="width: 100%; height: 300px; margin-bottom: 20px; border-radius: 8px; overflow: hidden; border: 1px solid #ddd;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.668581045236!2d106.04639307455845!3d-6.03875329394695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e418e3848b598d9%3A0x67341e33054a3765!2sJl.%20Kemiri%20No.9%2C%20Ciwaduk%2C%20Kec.%20Cilegon%2C%20Kota%20Cilegon%2C%20Banten%2042415!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <p style="font-size: 1.1rem; line-height: 1.6; color: #5d4037;">
+                <strong>nvgureh ramen (Gureeh)</strong><br>
+                Jl. Kemiri No.9, Ciwaduk, Kec. Cilegon,<br>
+                Kota Cilegon, Banten 42415
+            </p>
+            <p style="color: #5d4037;"><strong>Jam Operasional:</strong><br>Setiap Hari: 10:00 - 22:00 WIB</p>
+            <a href="https://maps.app.goo.gl/uXvY6pYfGzL5X7Z8A" target="_blank" class="btn-maps">Petunjuk Jalan di Google Maps</a>
+        </div>
+    </section>
+
+    <script>
+        const foodMenu = [
+            { name: "Tori Paitan Ramen", price: 45000 },
+            { name: "Spicy Miso Ramen", price: 48000 },
+            { name: "Shoyu Signature", price: 42000 },
+            { name: "Curry Ramen", price: 50000 },
+            { name: "Mazesoba Dry", price: 40000 },
+            { name: "Chicken Gyoza", price: 25000 },
+            { name: "Takoyaki Mentai", price: 28000 },
+            { name: "Sushi & Sashimi All", price: 2000000 }
+        ];
+
+        const drinkMenu = [
+            { name: "Ocha (Hot/Cold)", price: 10000 },
+            { name: "Matcha Latte", price: 25000 },
+            { name: "Yuzu Honey Tea", price: 22000 },
+            { name: "Calpis Water", price: 18000 },
+            { name: "Japanese Soda (Ramune)", price: 28000 },
+            { name: "Sakura Blossom Tea", price: 20000 },
+            { name: "Blue Ocean", price: 20000 },
+            { name: "Air Mineral", price: 10000 }
+        ];
+
+        let cart = [];
+        let total = 0;
+        const productContainer = document.getElementById('product-list');
+
+        function displayMenu(items, startIdx, categoryName) {
+            productContainer.innerHTML += `<h2 style="grid-column: 1/-1; text-align: left; font-size: 1.2rem; border-bottom: 2px solid var(--accent-orange); padding-bottom: 5px; margin-top: 30px;">${categoryName}</h2>`;
+            items.forEach((p, index) => {
+                const imageNumber = startIdx + index;
+                productContainer.innerHTML += `
+                    <div class="card">
+                        <img src="g${imageNumber}.jpg" alt="${p.name}" onerror="this.src='https://via.placeholder.com/150?text=${p.name}'">
+                        <div class="card-info">
+                            <h3 style="font-size:0.9rem; margin:5px 0;">${p.name}</h3>
+                            <span style="color:var(--accent-orange); font-weight:bold; font-size:0.8rem; display:block; margin-bottom:10px;">Rp ${p.price.toLocaleString()}</span>
+                            <button class="btn-add" onclick="addToCart('${p.name}', ${p.price})">Tambah</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        displayMenu(foodMenu, 1, "Ramen & Sides");
+        displayMenu(drinkMenu, 9, "Japanese Drinks");
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            total += price;
+            updateCart();
+        }
+
+        function removeFromCart(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartDiv = document.getElementById('cart-items');
+            const totalDiv = document.getElementById('total-price');
+            if (cart.length === 0) {
+                cartDiv.innerHTML = '<p style="text-align: center; font-size: 0.8rem; color: #999;">Kosong</p>';
+            } else {
+                cartDiv.innerHTML = '';
+                cart.forEach((item, index) => {
+                    cartDiv.innerHTML += `
+                        <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:8px; align-items:center;">
+                            <span>${item.name}</span>
+                            <div>
+                                <span>${item.price.toLocaleString()}</span>
+                                <button class="btn-remove" onclick="removeFromCart(${index})">✕</button>
+                            </div>
+                        </div>`;
+                });
+            }
+            totalDiv.innerText = `Rp ${total.toLocaleString()}`;
+        }
+
+        function checkoutWA() {
+            if(cart.length === 0) return alert("Pilih menu dulu!");
+            let listPesanan = cart.map((it, i) => `${i+1}. ${it.name} (Rp ${it.price.toLocaleString()})`).join('%0A');
+            let msg = `Halo nvgureh ramen, saya mau pesan:%0A%0A${listPesanan}%0A%0ATotal: Rp ${total.toLocaleString()}`;
+            window.open(`https://wa.me/6285211398764?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
